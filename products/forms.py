@@ -1,5 +1,5 @@
 from django import forms
-from .models import Products
+from .models import Product
 
 
 class ProductForm(forms.Form):
@@ -10,7 +10,7 @@ class ProductForm(forms.Form):
     image = forms.ImageField(label="Imagen", required=False)
 
     def save(self):
-        Products.objects.create(
+        Product.objects.create(
             name=self.cleaned_data["name"],
             description=self.cleaned_data["description"],
             price=self.cleaned_data["price"],

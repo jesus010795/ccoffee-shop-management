@@ -1,1 +1,10 @@
 <h1>Home</h1>
+
+{% if products %}
+    {% for product in products %}
+        <li> {{ product }}    </li>
+    {% endfor %}
+
+{% else %} 
+<p>No hay products</p>
+{% endif %}
