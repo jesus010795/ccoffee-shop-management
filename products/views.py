@@ -19,7 +19,6 @@ def index(request):
 
 class ProductListView(ListView):
     model = Product
-    paginate_by = 100
     context_object_name = "products"
 
 

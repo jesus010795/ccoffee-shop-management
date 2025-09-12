@@ -1,20 +1,24 @@
-<h1>Home</h1>
+{% extends 'base.html' %}
 
-{% if products %}
-    {% for product in products %}
-        <div>
-            <li> {{ product.name }}</li>
-              {% if product.image %}
-                    <img src="{{ product.image.url }}" alt="{{ product.name }}" width="80">
-                    
-                {% else %}
-                    <span>Sin imagen</span>
-                {% endif %}
-        </div>
-    {% endfor %}
 
-{% else %} 
-<p>No hay products</p>
-{% endif %}
+{% block content %}   
+    {% if products %}
+        {% for product in products %}
+            <div>
+                <li> {{ product.name }}</li>
+                {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="80">
+                        
+                    {% else %}
+                        <span>Sin imagen</span>
+                    {% endif %}
+            </div>
+        {% endfor %}
 
-<a href="{% url 'products:create_product' %}">Agregar producto</a>
+    {% else %} 
+    <p>No hay products</p>
+    {% endif %}
+
+    <a href="{% url 'products:create_product' %}">Agregar producto</a>
+{% endblock content %}
+    
