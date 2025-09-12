@@ -1,6 +1,7 @@
 
-<form action="{% url 'products:index' %}">
+<form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p}}
     <button type="submit">Guardar</button>
+    <a href="{% url 'products:index' %}" class="btn btn-secondary">Cancelar</a>
 </form>
