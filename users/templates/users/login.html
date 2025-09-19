@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+    
+    {% if form.errors  %}
+        <p>Nombre de usuario o contrasena incorrectos</p>
+    {% endif %}
+    
+    
+    {% if next %}
+        {% if user.is_authenticated %}
+        <p>Su cuenta no tiene acceso a esta página. Para continuar,
+        inicie sesión con una cuenta que tenga acceso.</p>
+        {% else %}
+        <p>Por favor inicie sesión para ver esta página.</p>
+        {% endif %}
+    {% endif %}
+        
+    <form method="post" class="space-y-6 w-[300px] mx-auto border-1">
+        {% csrf_token %}
+      
+      <!-- Username -->
+        <div>
+            <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                {{ form.username.label }}
+            </label>
+            <div class="mt-1">
+                {{ form.username }}
+            </div>
+        </div>
+
+        <!-- Password -->
+        <div>
+            <label for="{{ form.password.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                {{ form.password.label }}
+            </label>
+            <div class="mt-1">
+                {{ form.password }}
+            </div>
+        </div>
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <div>
+            <button type="submit"
+            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+            Ingresar
+            </button>
+        </div>
+    </form>
+{% endblock content %}
