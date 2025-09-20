@@ -6,6 +6,6 @@ from django.contrib.auth.forms import UserCreationForm
 
 # Create your views here.
 class UserCreateView(CreateView):
-    model = UserCreationForm
+    form_class = UserCreationForm
     template_name = "users/create.html"
-    reverse_lazy = "users:login"
+    success_url = reverse_lazy("users:login")
