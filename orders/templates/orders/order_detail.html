@@ -1,0 +1,19 @@
+{% include 'base.html' %}
+
+
+{% block content %}
+
+    <h2>Mi orden</h2>
+
+    {{ order.user.username }}
+    {{ order.order_date|date }}
+
+    
+    {% for order_product in order.orderproduct_set.all  %}
+        {{ order_product.product.name }}
+        {{ order_product.product.price }}
+    {% endfor %}
+        
+    
+{% endblock content %}
+     
