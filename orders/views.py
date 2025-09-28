@@ -1,19 +1,36 @@
 from django.shortcuts import render
-from django.views.generic import ListView, DetailView
+from django.urls import reverse_lazy
+from django.views.generic import ListView, DetailView, CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 
-from orders.models import Order
+from orders.forms import OrderproductForm
+from orders.models import Order, OrderProduct
 
 
 class OrdersListView(LoginRequiredMixin, DetailView):
+    template_name = "orders/my_order.html"
     login_url = "users:login"
     model = Order
     context_object_name = "order"
     # redirect_field_name = "products:index"
 
     def get_object(self):
-        user = self.request.user
-        return Order.objects.filter(is_active=True, user=user).first()
+        # order = Order.objects.filter(is_active=True, user=self.request.user).first()
+        # print(order)
+        return Order.objects.filter(is_active=True, user=self.request.user).first()
+
+
+class CreateOrderView(LoginRequiredMixin, CreateView):
+    template_name = "orders/create_order_product.html"
+    form_class = OrderproductForm
+    success_url = reverse_lazy("orders:my_order")
+
+    def form_valid(self, form):
+        order, _ = Order.objects.get_or_create(is_active=True, user=self.request.user)
+        form.instance.order = order
+        form.instance.quantity = 1
+        form.save()
+        return super().form_valid(form)
 
 
 # Create your views here.
