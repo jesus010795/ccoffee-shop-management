@@ -14,8 +14,8 @@
             </picture>
     
             <ul class="flex gap-8">
-                <li><a href="">Login</a></li>
-                <li><a href="">Mi pedido</a></li>
+                <li><a href="{% url 'users:login' %}">Login</a></li>
+                <li><a href="{% url 'orders:my_order' %}">Mi pedido</a></li>
             </ul>
         </div>
     </nav>
